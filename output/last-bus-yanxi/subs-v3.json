@@ -1,0 +1,13 @@
+{
+  "version": "v3-dubbing-aligned",
+  "note": "配音对齐版字幕。镜3画面为林小满，虚影台词按画外音处理（speaker=虚影·画外），修正声画错配。t0/t1 按 edge-tts 实测音频时长微调，atempo 见 dubbing-mix.json。",
+  "subs": [
+    {"t0": 0.0, "t1": 1.0, "text": "末班车 · 规则怪谈", "display": "hook"},
+    {"t0": 1.2, "t1": 4.0, "text": "如果听到这段……我已经不在车上了", "display": "white", "speaker": "林小满"},
+    {"t0": 4.2, "t1": 7.0, "text": "上车的……报个数", "display": "white", "speaker": "司机"},
+    {"t0": 7.0, "t1": 8.0, "text": "……六", "display": "white", "speaker": "林小满"},
+    {"t0": 8.3, "t1": 11.5, "text": "你……看见我了", "display": "white", "speaker": "虚影·画外"},
+    {"t0": 13.2, "t1": 15.5, "text": "别挂……它还在", "display": "white", "speaker": "林小满"},
+    {"t0": 15.6, "t1": 20.33, "text": "下一班，你敢坐吗？", "display": "gold", "speaker": "林小满"}
+  ]
+}
