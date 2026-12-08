@@ -25,3 +25,7 @@
   - 失败处理规范：`insufficient_credits` 是 `retryable=false`，**禁止**用同 key 或新 key 重试；节点已建（如 i-4BYednLB0S / i-tr9wnwg4IK）属空壳，需充值后重发 generation。
   - 展示兜底：结果卡在移动端不可见时，用 `read_node` 取 `taskResult.images[].previewPath` 可下载 URL → `curl --noproxy` 落地本地 → `present_files`，比 `inspect_media`/`show_generation_result` 更稳。
 - 状态：done（已记）
+
+## AUTO-VALIDATION 2026-12-08T16:26:23Z
+- static: success
+- run: workflow=skill-qa @ refs/heads/main commit=6077c20e88c8869c412ef85a9a5cd1796c9ed9fa
