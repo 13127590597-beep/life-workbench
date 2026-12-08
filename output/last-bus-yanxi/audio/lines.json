@@ -1,0 +1,56 @@
+[
+  {
+    "key": "01_lin_intro",
+    "speaker": "林小满",
+    "text": "如果听到这段……我已经不在车上了",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "-8%",
+    "pitch": "+8Hz",
+    "file": "output/last-bus-yanxi/audio\\01_lin_intro.mp3"
+  },
+  {
+    "key": "02_driver",
+    "speaker": "司机",
+    "text": "上车的……报个数",
+    "voice": "zh-CN-YunjianNeural",
+    "rate": "-18%",
+    "pitch": "-18Hz",
+    "file": "output/last-bus-yanxi/audio\\02_driver.mp3"
+  },
+  {
+    "key": "03_lin_six",
+    "speaker": "林小满",
+    "text": "……六",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "-8%",
+    "pitch": "+8Hz",
+    "file": "output/last-bus-yanxi/audio\\03_lin_six.mp3"
+  },
+  {
+    "key": "04_ghost",
+    "speaker": "虚影",
+    "text": "你……看见我了",
+    "voice": "zh-CN-XiaoyiNeural",
+    "rate": "-25%",
+    "pitch": "-32Hz",
+    "file": "output/last-bus-yanxi/audio\\04_ghost.mp3"
+  },
+  {
+    "key": "05_lin_dont",
+    "speaker": "林小满",
+    "text": "别挂……它还在",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "-8%",
+    "pitch": "+8Hz",
+    "file": "output/last-bus-yanxi/audio\\05_lin_dont.mp3"
+  },
+  {
+    "key": "06_lin_cta",
+    "speaker": "林小满",
+    "text": "下一班，你敢坐吗？",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "-8%",
+    "pitch": "+8Hz",
+    "file": "output/last-bus-yanxi/audio\\06_lin_cta.mp3"
+  }
+]
