@@ -85,6 +85,9 @@ agent_created: true
 
 - `build_libtv_payload.py`：把填好的分镜表 → 生成 `create_script_v2` 的 `rows` 与每镜 `generate_video` 参数骨架，输出可直接喂给 MCP 的 JSON。确定性、可重复执行。
 - `burn_subs_bgm.py`：把字幕 + BGM 烧进成片，输出可直接发布的成品。用 Pillow 渲染中文字幕为透明 PNG 再 ffmpeg overlay（**绕开 ffmpeg drawtext 中文字体崩溃**），BGM 支持裁剪/音量/淡入淡出。依赖 Pillow + ffmpeg，零 LibTV 算力。用法见脚本头部注释。
+- `gen_dubbing.py`：edge-tts 批量生成角色配音（三角色专属音色/语速/音调/音量），**零 LibTV 积分**。依赖 edge-tts（联网免费）。
+- `enhance_expression.py`：cv2 逐帧局部表情增强（嘴角 warp / 眼神高光 / 幽蓝氛围 / 推镜 / 光影呼吸），**零积分**。注意：cv2 VideoWriter 在部分 Windows 环境不可用，脚本用 raw BGR pipe 直喂 ffmpeg。仅能做到氛围级增强，骨骼级表情仍需重跑视频。
+- `mix_dubbing.py`：按 `atempo` + `adelay` 把配音对齐时间轴混入成片，BGM 自动让路（amix）。零积分。
 
 ## 参考（references/）
 
