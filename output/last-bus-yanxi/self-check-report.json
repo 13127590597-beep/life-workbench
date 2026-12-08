@@ -1,0 +1,114 @@
+{
+  "results": [
+    {
+      "level": "FAIL",
+      "item": "成片存在",
+      "ok": true,
+      "detail": "output/last-bus-yanxi\\final\\last-bus-yanxi_FINAL-v3.mp4"
+    },
+    {
+      "level": "FAIL",
+      "item": "视频流可解码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "level": "FAIL",
+      "item": "竖屏9:16",
+      "ok": true,
+      "detail": "816x1456 ratio=0.560"
+    },
+    {
+      "level": "WARN",
+      "item": "分辨率≥720p",
+      "ok": true,
+      "detail": "816x1456"
+    },
+    {
+      "level": "FAIL",
+      "item": "时长≥5s",
+      "ok": true,
+      "detail": "20.29s"
+    },
+    {
+      "level": "WARN",
+      "item": "时长≤60s(抖音短剧)",
+      "ok": true,
+      "detail": "20.29s"
+    },
+    {
+      "level": "FAIL",
+      "item": "音轨存在",
+      "ok": true,
+      "detail": "audio streams=1"
+    },
+    {
+      "level": "FAIL",
+      "item": "字幕文件存在",
+      "ok": true,
+      "detail": "output/last-bus-yanxi\\subs-v2.json"
+    },
+    {
+      "level": "FAIL",
+      "item": "字幕时间轴有效",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "level": "FAIL",
+      "item": "违禁词扫描",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "level": "WARN",
+      "item": "AI生成标注提醒",
+      "ok": true,
+      "detail": "publish-pack 需含 AI 生成声明"
+    },
+    {
+      "level": "WARN",
+      "item": "开篇钩子≤3s",
+      "ok": true,
+      "detail": "first t0=0.0"
+    },
+    {
+      "level": "WARN",
+      "item": "台词均长≤15字",
+      "ok": true,
+      "detail": "avg=8.3"
+    },
+    {
+      "level": "WARN",
+      "item": "长句占比<20%",
+      "ok": true,
+      "detail": "over=1/6"
+    },
+    {
+      "level": "WARN",
+      "item": "对白覆盖率≥60%",
+      "ok": true,
+      "detail": "6/7"
+    },
+    {
+      "level": "WARN",
+      "item": "反转/冲突点存在",
+      "ok": true,
+      "detail": "检查是否有预期违背句"
+    },
+    {
+      "level": "WARN",
+      "item": "结尾收藏/追更引导",
+      "ok": true,
+      "detail": "下一班，你敢坐吗？"
+    },
+    {
+      "level": "WARN",
+      "item": "素材图≥4张",
+      "ok": true,
+      "detail": "20 png"
+    }
+  ],
+  "n_fail": 0,
+  "n_warn": 0
+}
