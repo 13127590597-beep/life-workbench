@@ -1,0 +1,43 @@
+{
+  "slug": "last-bus-yanxi",
+  "platform": "douyin",
+  "duration_seconds": 30,
+  "aspect_ratio": "9:16",
+  "assets": {
+    "characters": [
+      {"id": "char_narrator", "name": "林小满", "imagePrompt": "25岁年轻女性，齐肩短发，奶白色卫衣，眼下微青（熬夜感），表情紧张但倔强，手持旧手机，漫画风/赛璐璐风格，竖屏构图"},
+      {"id": "char_driver", "name": "末班司机", "imagePrompt": "50代男性，灰白寸头，深绿旧制服，面无表情，手握老式方向盘，坐在驾驶座，漫画风/暗黑色调，侧光"},
+      {"id": "char_ghost", "name": "第7乘客", "imagePrompt": "模糊女性轮廓，长发遮面，灰蓝色旧裙，半透明虚影，坐在末排，漫画风/恐怖悬疑，冷光"}
+    ],
+    "scenes": [
+      {"id": "scene_bus", "name": "末班公交内部", "imagePrompt": "深夜空旷公交车厢内部，暖黄顶灯半灭，座椅旧皮质裂开，窗外纯黑只有霓虹残影，漫画风/暗黑悬疑，9:16竖屏"},
+      {"id": "scene_door", "name": "公交后门站台", "imagePrompt": "深夜城乡公交站，锈栏杆，一盏昏黄路灯，雾气弥漫，地面湿漉漉反光，漫画风/冷色调，9:16竖屏"}
+    ]
+  },
+  "shots": [
+    {"index": 1, "shotSize": "特写", "durationSeconds": 3,
+     "plotDescription": "手机屏幕亮着，时间显示0:07，手指颤抖按下录音", "dialogue": "（录音开）如果听到这段，说明我已经……",
+     "emotion": "悬念", "lightingAndAtmosphere": "手机冷光打脸，周围纯黑", "audioEffects": "电流嗡鸣+心跳",
+     "characters": ["char_narrator"], "sceneAssetIds": ["scene_bus"]},
+    {"index": 2, "shotSize": "中景", "durationSeconds": 4,
+     "plotDescription": "林小满坐在末班公交中排，周围乘客全部闭眼沉默，司机后视镜反光", "dialogue": "这班车……我坐了三年。第一次，有人让我别睁眼。",
+     "emotion": "承接", "lightingAndAtmosphere": "暖黄顶灯半灭，窗外霓虹残影", "audioEffects": "发动机低鸣+轮胎碾水",
+     "characters": ["char_narrator", "char_driver"], "sceneAssetIds": ["scene_bus"]},
+    {"index": 3, "shotSize": "近景", "durationSeconds": 5,
+     "plotDescription": "林小满低头看手机，屏幕弹出陌生号码来电，她犹豫后接起", "dialogue": "喂？……你谁？……别过来。",
+     "emotion": "铺垫", "lightingAndAtmosphere": "手机冷光+车窗反光对撞", "audioEffects": "电话铃声尖锐+突然静默",
+     "characters": ["char_narrator"], "sceneAssetIds": ["scene_bus"]},
+    {"index": 4, "shotSize": "特写", "durationSeconds": 3,
+     "plotDescription": "电话那头声音：'别看第7个座位。'林小满瞳孔骤缩", "dialogue": "（电话）'别看第7个座位。'（她）'……哪个是第7个？'",
+     "emotion": "蓄力", "lightingAndAtmosphere": "画面骤暗，只留手机光", "audioEffects": "耳鸣高频+骤停",
+     "characters": ["char_narrator"], "sceneAssetIds": ["scene_bus"]},
+    {"index": 5, "shotSize": "远景", "durationSeconds": 5,
+     "plotDescription": "车厢全景：第7排座椅上空无一人，但靠背多了一件灰蓝色旧裙摆，末排虚影女性轮廓若隐若现", "dialogue": "（静默3秒）（电话再次响）",
+     "emotion": "爆点", "lightingAndAtmosphere": "冷蓝闪回+暖黄顶灯忽明忽灭", "audioEffects": "低频轰鸣+裙摆摩擦声",
+     "characters": ["char_ghost", "char_driver"], "sceneAssetIds": ["scene_bus"]},
+    {"index": 6, "shotSize": "特写", "durationSeconds": 4,
+     "plotDescription": "林小满把手机举到镜头前，屏幕打出文字：'下一班，谁坐？评论区告诉我。'她身后末排虚影已消失", "dialogue": "（画外音）'别挂。它还在。'",
+     "emotion": "CTA", "lightingAndAtmosphere": "手机光聚焦+背景全黑", "audioEffects": "电话挂断+最后一声心跳",
+     "characters": ["char_narrator", "char_ghost"], "sceneAssetIds": ["scene_door"]}
+  ]
+}

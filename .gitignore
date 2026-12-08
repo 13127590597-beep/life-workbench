@@ -11,5 +11,15 @@ Thumbs.db
 *.log
 !assets/**/*.log
 
-# 生成的成片/素材（本地保留，不进仓库）
-output/
+# 生成的成片/素材：默认忽略，但放行端到端成果案例（精简后的交付物）
+output/*
+!output/last-bus-yanxi/
+output/last-bus-yanxi/*
+!output/last-bus-yanxi/README.md
+!output/last-bus-yanxi/publish-pack.md
+!output/last-bus-yanxi/storyboard.json
+!output/last-bus-yanxi/characters/
+!output/last-bus-yanxi/videos/
+!output/last-bus-yanxi/final/
+output/last-bus-yanxi/final/*
+!output/last-bus-yanxi/final/last-bus-yanxi_final.mp4
