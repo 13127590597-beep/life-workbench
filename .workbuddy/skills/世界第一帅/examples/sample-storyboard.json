@@ -1,0 +1,42 @@
+{
+  "slug": "dali-yanhuo",
+  "platform": "douyin",
+  "duration_seconds": 27,
+  "aspect_ratio": "9:16",
+  "assets": {
+    "characters": [
+      {"id": "char_A", "name": "阿焰", "imagePrompt": "20代年轻女性，运动短发，荧光绿工装夹克，干练利落，手持老式收音机，气质飒爽"},
+      {"id": "char_B", "name": "老周", "imagePrompt": "50代男性，戴老花镜，灰蓝中山装，沉稳，手里攥着旧怀表"}
+    ],
+    "scenes": [
+      {"id": "scene_S1", "name": "夜雨天台", "imagePrompt": "暴雨夜景城市天台，霓虹反光，冷蓝主色调，雨丝斜落，远处灯火"},
+      {"id": "scene_S2", "name": "老收音机特写", "imagePrompt": "复古木质收音机，按钮泛黄，暖黄灯光侧打，背景虚化"}
+    ]
+  },
+  "shots": [
+    {"index": 1, "shotSize": "特写", "durationSeconds": 3,
+     "plotDescription": "雨水打在收音机按键上，指针狂抖", "dialogue": "（收音机杂音：'别…别停…'）",
+     "emotion": "悬念", "lightingAndAtmosphere": "冷蓝夜雨，侧光", "audioEffects": "雷雨+收音机电流",
+     "characters": ["char_A"], "sceneAssetIds": ["scene_S1"]},
+    {"index": 2, "shotSize": "中景", "durationSeconds": 4,
+     "plotDescription": "阿焰在天台攥紧收音机抬头，雨水顺脸", "dialogue": "我听见了。",
+     "emotion": "承接", "lightingAndAtmosphere": "霓虹反射", "audioEffects": "雨声渐弱",
+     "characters": ["char_A"], "sceneAssetIds": ["scene_S1"]},
+    {"index": 3, "shotSize": "近景", "durationSeconds": 5,
+     "plotDescription": "老周从楼梯口现身，举怀表对准收音机", "dialogue": "三十年前，也是这声电流。",
+     "emotion": "铺垫", "lightingAndAtmosphere": "暖黄侧光", "audioEffects": "怀表滴答",
+     "characters": ["char_B"], "sceneAssetIds": ["scene_S1"]},
+    {"index": 4, "shotSize": "特写", "durationSeconds": 3,
+     "plotDescription": "怀表指针与收音机指针同步反转", "dialogue": "（静默）",
+     "emotion": "蓄力", "lightingAndAtmosphere": "冷暖对撞", "audioEffects": "嗡鸣渐强",
+     "characters": ["char_A", "char_B"], "sceneAssetIds": ["scene_S2"]},
+    {"index": 5, "shotSize": "远景", "durationSeconds": 5,
+     "plotDescription": "天台雷云裂开光柱，两人背影，收音机亮起", "dialogue": "它回来了。",
+     "emotion": "爆点", "lightingAndAtmosphere": "光柱破云", "audioEffects": "轰鸣+电流炸响",
+     "characters": ["char_A", "char_B"], "sceneAssetIds": ["scene_S1"]},
+    {"index": 6, "shotSize": "特写", "durationSeconds": 4,
+     "plotDescription": "阿焰把收音机举到镜头前，屏幕打出问号", "dialogue": "下一台，谁开？评论区@我。",
+     "emotion": "CTA", "lightingAndAtmosphere": "暖光聚焦", "audioEffects": "电流定格",
+     "characters": ["char_A"], "sceneAssetIds": ["scene_S2"]}
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "create_script_v2": {
+    "name": "dali-yanhuo",
+    "rows": [
+      {
+        "durationSeconds": 3,
+        "plotDescription": "雨水打在收音机按键上，指针狂抖",
+        "dialogue": "（收音机杂音：'别…别停…'）",
+        "shotSize": "特写",
+        "emotion": "悬念",
+        "lightingAndAtmosphere": "冷蓝夜雨，侧光",
+        "audioEffects": "雷雨+收音机电流",
+        "characters": [
+          {
+            "characterName": "char_A"
+          }
+        ],
+        "sceneAssetIds": [
+          "scene_S1"
+        ]
+      },
+      {
+        "durationSeconds": 4,
+        "plotDescription": "阿焰在天台攥紧收音机抬头，雨水顺脸",
+        "dialogue": "我听见了。",
+        "shotSize": "中景",
+        "emotion": "承接",
+        "lightingAndAtmosphere": "霓虹反射",
+        "audioEffects": "雨声渐弱",
+        "characters": [
+          {
+            "characterName": "char_A"
+          }
+        ],
+        "sceneAssetIds": [
+          "scene_S1"
+        ]
+      },
+      {
+        "durationSeconds": 5,
+        "plotDescription": "老周从楼梯口现身，举怀表对准收音机",
+        "dialogue": "三十年前，也是这声电流。",
+        "shotSize": "近景",
+        "emotion": "铺垫",
+        "lightingAndAtmosphere": "暖黄侧光",
+        "audioEffects": "怀表滴答",
+        "characters": [
+          {
+            "characterName": "char_B"
+          }
+        ],
+        "sceneAssetIds": [
+          "scene_S1"
+        ]
+      },
+      {
+        "durationSeconds": 3,
+        "plotDescription": "怀表指针与收音机指针同步反转",
+        "dialogue": "（静默）",
+        "shotSize": "特写",
+        "emotion": "蓄力",
+        "lightingAndAtmosphere": "冷暖对撞",
+        "audioEffects": "嗡鸣渐强",
+        "characters": [
+          {
+            "characterName": "char_A"
+          },
+          {
+            "characterName": "char_B"
+          }
+        ],
+        "sceneAssetIds": [
+          "scene_S2"
+        ]
+      },
+      {
+        "durationSeconds": 5,
+        "plotDescription": "天台雷云裂开光柱，两人背影，收音机亮起",
+        "dialogue": "它回来了。",
+        "shotSize": "远景",
+        "emotion": "爆点",
+        "lightingAndAtmosphere": "光柱破云",
+        "audioEffects": "轰鸣+电流炸响",
+        "characters": [
+          {
+            "characterName": "char_A"
+          },
+          {
+            "characterName": "char_B"
+          }
+        ],
+        "sceneAssetIds": [
+          "scene_S1"
+        ]
+      },
+      {
+        "durationSeconds": 4,
+        "plotDescription": "阿焰把收音机举到镜头前，屏幕打出问号",
+        "dialogue": "下一台，谁开？评论区@我。",
+        "shotSize": "特写",
+        "emotion": "CTA",
+        "lightingAndAtmosphere": "暖光聚焦",
+        "audioEffects": "电流定格",
+        "characters": [
+          {
+            "characterName": "char_A"
+          }
+        ],
+        "sceneAssetIds": [
+          "scene_S2"
+        ]
+      }
+    ],
+    "assets": {
+      "characters": [
+        {
+          "id": "char_A",
+          "name": "阿焰"
+        },
+        {
+          "id": "char_B",
+          "name": "老周"
+        }
+      ],
+      "scenes": [
+        {
+          "id": "scene_S1",
+          "name": "夜雨天台"
+        },
+        {
+          "id": "scene_S2",
+          "name": "老收音机特写"
+        }
+      ]
+    },
+    "idempotencyKey": "wss-dali-yanhuo-script"
+  },
+  "generate_video_per_shot": [
+    {
+      "nodeType": "video",
+      "name": "shot_01",
+      "model": "<VIDEO_MODEL_from_search_models>",
+      "intent": "generate",
+      "durationSeconds": 3,
+      "prompt": "雨水打在收音机按键上，指针狂抖；char_A={Node node_charA_1}；场景scene_S1={Node node_sc1_3}；悬念 冷蓝夜雨，侧光",
+      "referenceImageNodes": [
+        "node_charA_1",
+        "node_sc1_3"
+      ],
+      "params": {
+        "aspectRatio": "9:16",
+        "resolution": "<from_get_model_inputContract>"
+      },
+      "idempotencyKey": "wss-dali-yanhuo-shot-01",
+      "_note": "model 与 params 键值执行前由 search_models + get_model(inputContract) 填实；nodeId 用 create_node 返回替换"
+    },
+    {
+      "nodeType": "video",
+      "name": "shot_02",
+      "model": "<VIDEO_MODEL_from_search_models>",
+      "intent": "generate",
+      "durationSeconds": 4,
+      "prompt": "阿焰在天台攥紧收音机抬头，雨水顺脸；char_A={Node node_charA_1}；场景scene_S1={Node node_sc1_3}；承接 霓虹反射",
+      "referenceImageNodes": [
+        "node_charA_1",
+        "node_sc1_3"
+      ],
+      "params": {
+        "aspectRatio": "9:16",
+        "resolution": "<from_get_model_inputContract>"
+      },
+      "idempotencyKey": "wss-dali-yanhuo-shot-02",
+      "_note": "model 与 params 键值执行前由 search_models + get_model(inputContract) 填实；nodeId 用 create_node 返回替换"
+    },
+    {
+      "nodeType": "video",
+      "name": "shot_03",
+      "model": "<VIDEO_MODEL_from_search_models>",
+      "intent": "generate",
+      "durationSeconds": 5,
+      "prompt": "老周从楼梯口现身，举怀表对准收音机；char_B={Node node_charB_2}；场景scene_S1={Node node_sc1_3}；铺垫 暖黄侧光",
+      "referenceImageNodes": [
+        "node_charB_2",
+        "node_sc1_3"
+      ],
+      "params": {
+        "aspectRatio": "9:16",
+        "resolution": "<from_get_model_inputContract>"
+      },
+      "idempotencyKey": "wss-dali-yanhuo-shot-03",
+      "_note": "model 与 params 键值执行前由 search_models + get_model(inputContract) 填实；nodeId 用 create_node 返回替换"
+    },
+    {
+      "nodeType": "video",
+      "name": "shot_04",
+      "model": "<VIDEO_MODEL_from_search_models>",
+      "intent": "generate",
+      "durationSeconds": 3,
+      "prompt": "怀表指针与收音机指针同步反转；char_A={Node node_charA_1}；char_B={Node node_charB_2}；场景scene_S2={Node node_sc2_4}；蓄力 冷暖对撞",
+      "referenceImageNodes": [
+        "node_charA_1",
+        "node_charB_2",
+        "node_sc2_4"
+      ],
+      "params": {
+        "aspectRatio": "9:16",
+        "resolution": "<from_get_model_inputContract>"
+      },
+      "idempotencyKey": "wss-dali-yanhuo-shot-04",
+      "_note": "model 与 params 键值执行前由 search_models + get_model(inputContract) 填实；nodeId 用 create_node 返回替换"
+    },
+    {
+      "nodeType": "video",
+      "name": "shot_05",
+      "model": "<VIDEO_MODEL_from_search_models>",
+      "intent": "generate",
+      "durationSeconds": 5,
+      "prompt": "天台雷云裂开光柱，两人背影，收音机亮起；char_A={Node node_charA_1}；char_B={Node node_charB_2}；场景scene_S1={Node node_sc1_3}；爆点 光柱破云",
+      "referenceImageNodes": [
+        "node_charA_1",
+        "node_charB_2",
+        "node_sc1_3"
+      ],
+      "params": {
+        "aspectRatio": "9:16",
+        "resolution": "<from_get_model_inputContract>"
+      },
+      "idempotencyKey": "wss-dali-yanhuo-shot-05",
+      "_note": "model 与 params 键值执行前由 search_models + get_model(inputContract) 填实；nodeId 用 create_node 返回替换"
+    },
+    {
+      "nodeType": "video",
+      "name": "shot_06",
+      "model": "<VIDEO_MODEL_from_search_models>",
+      "intent": "generate",
+      "durationSeconds": 4,
+      "prompt": "阿焰把收音机举到镜头前，屏幕打出问号；char_A={Node node_charA_1}；场景scene_S2={Node node_sc2_4}；CTA 暖光聚焦",
+      "referenceImageNodes": [
+        "node_charA_1",
+        "node_sc2_4"
+      ],
+      "params": {
+        "aspectRatio": "9:16",
+        "resolution": "<from_get_model_inputContract>"
+      },
+      "idempotencyKey": "wss-dali-yanhuo-shot-06",
+      "_note": "model 与 params 键值执行前由 search_models + get_model(inputContract) 填实；nodeId 用 create_node 返回替换"
+    }
+  ],
+  "assets_image_nodes_to_create_first": [
+    {
+      "nodeType": "image",
+      "name": "char_A",
+      "id": "char_A",
+      "prompt": "20代年轻女性，运动短发，荧光绿工装夹克，干练利落，手持老式收音机，气质飒爽",
+      "model": "<IMAGE_MODEL_from_search_models>",
+      "params": {
+        "count": 1
+      },
+      "idempotencyKey": "wss-dali-yanhuo-asset-char_A"
+    },
+    {
+      "nodeType": "image",
+      "name": "char_B",
+      "id": "char_B",
+      "prompt": "50代男性，戴老花镜，灰蓝中山装，沉稳，手里攥着旧怀表",
+      "model": "<IMAGE_MODEL_from_search_models>",
+      "params": {
+        "count": 1
+      },
+      "idempotencyKey": "wss-dali-yanhuo-asset-char_B"
+    },
+    {
+      "nodeType": "image",
+      "name": "scene_S1",
+      "id": "scene_S1",
+      "prompt": "暴雨夜景城市天台，霓虹反光，冷蓝主色调，雨丝斜落，远处灯火",
+      "model": "<IMAGE_MODEL_from_search_models>",
+      "params": {
+        "count": 1
+      },
+      "idempotencyKey": "wss-dali-yanhuo-asset-scene_S1"
+    },
+    {
+      "nodeType": "image",
+      "name": "scene_S2",
+      "id": "scene_S2",
+      "prompt": "复古木质收音机，按钮泛黄，暖黄灯光侧打，背景虚化",
+      "model": "<IMAGE_MODEL_from_search_models>",
+      "params": {
+        "count": 1
+      },
+      "idempotencyKey": "wss-dali-yanhuo-asset-scene_S2"
+    }
+  ],
+  "execution_order": [
+    "doctor",
+    "create_project",
+    "create_node(image assets)",
+    "create_script_v2",
+    "generate_video(逐镜)",
+    "inspect_media",
+    "show_generation_result(按需)"
+  ]
+}

@@ -1,0 +1,101 @@
+name: skill-qa
+
+on:
+  schedule:
+    # 每周日 01:00 UTC（= 北京 09:00）做周检
+    - cron: "0 1 * * 0"
+  workflow_dispatch:
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Locate skill
+        id: loc
+        run: |
+          # 定位 skill 目录（默认路径含中文展示名；改名后自动回退到 frontmatter 名）
+          SKILL_DIR=".workbuddy/skills/世界第一帅"
+          if [ ! -f "$SKILL_DIR/SKILL.md" ]; then
+            SKILL_DIR=".workbuddy/skills/shi-jie-di-yi-shuai"
+          fi
+          echo "dir=$SKILL_DIR" >> "$GITHUB_OUTPUT"
+          echo "log=$SKILL_DIR/assets/weekly-optimization-log.md" >> "$GITHUB_OUTPUT"
+
+      - name: Static checks (frontmatter / naming / structure / forbidden chars)
+        id: static
+        run: |
+          set -e
+          SKILL_DIR="${{ steps.loc.outputs.dir }}"
+          python - "$SKILL_DIR" <<'PY'
+          import re, sys, os
+          d = sys.argv[1]
+          p = os.path.join(d, "SKILL.md")
+          content = open(p, encoding="utf-8").read()
+          errs = []
+          if not content.startswith("---"):
+              errs.append("no YAML frontmatter")
+          m = re.match(r"^---\n(.*?)\n---", content, re.DOTALL)
+          fm = m.group(1) if m else ""
+          if "name:" not in fm: errs.append("missing name")
+          if "description:" not in fm: errs.append("missing description")
+          nm = re.search(r"name:\s*(.+)", fm)
+          if nm and not re.match(r"^[a-z0-9-]+$", nm.group(1).strip()):
+              errs.append(f"name not hyphen-case: {nm.group(1).strip()}")
+          dm = re.search(r"description:\s*(.+)", fm)
+          if dm and ("<" in dm.group(1) or ">" in dm.group(1)):
+              errs.append("description contains angle brackets")
+          if "agent_created: true" not in fm:
+              errs.append("missing agent_created: true")
+          for sub in ("scripts", "references", "assets"):
+              if not os.path.isdir(os.path.join(d, sub)):
+                  errs.append(f"missing dir {sub}/")
+          print("STATIC " + ("PASS" if not errs else "FAIL"))
+          for e in errs: print(" -", e)
+          if errs: sys.exit(1)
+          PY
+
+      - name: Validate skill structure via skill-creator validator (bundled)
+        run: |
+          SKILL_DIR="${{ steps.loc.outputs.dir }}"
+          python .github/scripts/quick_validate.py "$SKILL_DIR"
+
+      - name: Run build_libtv_payload.py against sample (smoke test)
+        run: |
+          SKILL_DIR="${{ steps.loc.outputs.dir }}"
+          cd "$SKILL_DIR"
+          python scripts/build_libtv_payload.py examples/sample-storyboard.json --node-map "char_A=n1,scene_S1=n2" --out /tmp/payload.json
+
+      - name: Append result to weekly optimization log
+        if: always()
+        run: |
+          LOG="${{ steps.loc.outputs.log }}"
+          [ -f "$LOG" ] || LOG=".workbuddy/skills/世界第一帅/assets/weekly-optimization-log.md"
+          RES_STATIC="${{ steps.static.conclusion }}"
+          STAMP="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          {
+            echo ""
+            echo "## AUTO-VALIDATION ${STAMP}"
+            echo "- static: ${RES_STATIC}"
+            echo "- run: workflow=${{ github.workflow }} @ ${{ github.ref }} commit=${{ github.sha }}"
+          } >> "$LOG"
+
+      - name: Commit log
+        if: always()
+        run: |
+          git config user.name "workbuddy-bot"
+          git config user.email "workbuddy-bot@users.noreply.github.com"
+          LOG="${{ steps.loc.outputs.log }}"
+          [ -f "$LOG" ] || LOG=".workbuddy/skills/世界第一帅/assets/weekly-optimization-log.md"
+          git add "$LOG"
+          git commit -m "chore(skill-qa): append auto-validation log ${GITHUB_RUN_ID}" || echo "nothing to commit"
+          git push

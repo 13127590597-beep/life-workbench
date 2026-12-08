@@ -1,0 +1,48 @@
+{
+  "_comment": "阶段 2 产物 / 阶段 3 输入。model 与 params 的具体键值在执行时由 search_models + get_model(inputContract) 填实，此处只给结构与占位。nodeId 在 create_node 返回后替换。",
+  "project": {
+    "name": "{{project_name}}",
+    "idempotencyKey": "wss-{{slug}}"
+  },
+  "assets": {
+    "characters": [
+      {"id": "char_A", "name": "角色A", "imagePrompt": "{{角色A外貌描述}}", "model": "<search_models 返回的 image 模型>", "count": 1}
+    ],
+    "scenes": [
+      {"id": "scene_S1", "name": "场景S1", "imagePrompt": "{{场景S1视觉设定}}", "model": "<image 模型>", "count": 1}
+    ]
+  },
+  "shots": [
+    {
+      "index": 1,
+      "nodeType": "video",
+      "name": "shot_01",
+      "model": "<search_models(recommend-video) 返回的 video 模型>",
+      "durationSeconds": 3,
+      "startFrameNode": "<角色A/场景 的 image nodeId，若做首帧动画>",
+      "prompt": "{{镜1画面描述}}；主角={{Node char_A 的 nodeId}}；场景={{Node scene_S1 的 nodeId}}；{{情绪/光线/运动}}",
+      "referenceImageNodes": ["<char_A 的 nodeId>", "<scene_S1 的 nodeId>"],
+      "params": {
+        "_note": "键值只能来自 get_model(inputContract.parameterSchemas)；省略项走 Web 默认；不要拍脑袋给最高档",
+        "aspectRatio": "9:16",
+        "resolution": "<inputContract 允许值>"
+      },
+      "idempotencyKey": "wss-{{slug}}-shot-01",
+      "intent": "generate"
+    }
+  ],
+  "execution": {
+    "doctor_check_first": true,
+    "order": [
+      "doctor",
+      "create_project",
+      "create_node(image: characters)",
+      "create_node(image: scenes)",
+      "create_script_v2",
+      "generate_video(逐镜, 带 {{Node}} 引用)",
+      "inspect_media(验收)",
+      "show_generation_result(按需)"
+    ],
+    "retry_rule": "结果未知时用同一 idempotencyKey 恢复，禁止换 key 重发（防重复扣费）"
+  }
+}

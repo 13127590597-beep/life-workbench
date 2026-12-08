@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# WorkBuddy local caches (keep .workbuddy/skills, ignore ephemeral state)
+.workbuddy/**/.cache/
+*.log
+!assets/**/*.log
