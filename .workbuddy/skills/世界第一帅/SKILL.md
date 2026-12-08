@@ -84,6 +84,7 @@ agent_created: true
 ## 脚本（scripts/）
 
 - `build_libtv_payload.py`：把填好的分镜表 → 生成 `create_script_v2` 的 `rows` 与每镜 `generate_video` 参数骨架，输出可直接喂给 MCP 的 JSON。确定性、可重复执行。
+- `burn_subs_bgm.py`：把字幕 + BGM 烧进成片，输出可直接发布的成品。用 Pillow 渲染中文字幕为透明 PNG 再 ffmpeg overlay（**绕开 ffmpeg drawtext 中文字体崩溃**），BGM 支持裁剪/音量/淡入淡出。依赖 Pillow + ffmpeg，零 LibTV 算力。用法见脚本头部注释。
 
 ## 参考（references/）
 
