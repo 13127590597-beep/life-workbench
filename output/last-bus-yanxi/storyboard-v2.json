@@ -1,0 +1,77 @@
+{
+  "slug": "last-bus-yanxi",
+  "version": "v2-character-performance",
+  "platform": "douyin",
+  "duration_seconds": 20.33,
+  "aspect_ratio": "9:16",
+  "optimization_note": "保持4镜结构与定稿资产不变，补齐对白/语气/表情动作/互动反馈/连续性约束。台词≤15字，冲突台词替代叙述台词。",
+  "assets": {
+    "characters": [
+      {"id": "char_narrator", "name": "林小满", "imagePrompt": "25岁年轻女性，齐肩短发，奶白色卫衣，眼下微青（熬夜感），表情紧张但倔强，手持旧手机，漫画风/赛璐璐风格，竖屏构图", "fixedNodeId": "i-eh4NSdMsTI",
+       "personality": "胆小但倔强，越怕越要弄清楚", "tone": "气声偏多、句子短、尾部发颤", "verbal_tic": "句首停顿「……」", "expression_habit": "眼皮下压、舔唇、攥紧手机", "arc": "麻木→警觉→惊恐→不敢回头", "voice_suggestion": "女声·低沉疲惫，语速0.9x"},
+      {"id": "char_driver", "name": "末班司机", "imagePrompt": "50代男性，灰白寸头，深绿旧制服，面无表情，手握老式方向盘，坐在驾驶座，漫画风/暗黑色调，侧光", "fixedNodeId": "i-4BYednLB0S",
+       "personality": "机械守规矩，知道内情但不解释", "tone": "沙哑、一字一顿、无起伏、句尾拖长", "verbal_tic": "只说规则，不说废话", "expression_habit": "单侧嘴角上扬、眼球不动、敲方向盘", "arc": "面无表情→诡异一笑→后视镜眼神一变", "voice_suggestion": "男声·沙哑低沉，语速0.8x"},
+      {"id": "char_ghost", "name": "第7乘客", "imagePrompt": "模糊女性轮廓，长发遮面，灰蓝色旧裙，半透明虚影，坐在末排，漫画风/恐怖悬疑，冷光", "fixedNodeId": "i-tr9wnwg4IK",
+       "personality": "湿冷贴身，带一丝戏谑", "tone": "贴耳气声、慢、句子不完整、尾音带笑意", "verbal_tic": "「你……看见我了。」", "expression_habit": "黑发遮脸、指尖透明搭靠背", "arc": "若隐若现→贴耳耳语→倒影无声回看", "voice_suggestion": "女声·耳语气声，语速0.75x"}
+    ],
+    "scenes": [
+      {"id": "scene_bus", "name": "末班公交内部", "imagePrompt": "深夜空旷公交车厢内部，暖黄顶灯半灭，座椅旧皮质裂开，窗外纯黑只有霓虹残影，漫画风/暗黑悬疑，9:16竖屏", "fixedNodeId": "i-Widivtn9Mm"},
+      {"id": "scene_door", "name": "公交后门站台", "imagePrompt": "深夜城乡公交站，锈栏杆，一盏昏黄路灯，雾气弥漫，地面湿漉漉反光，漫画风/冷色调，9:16竖屏", "fixedNodeId": "i-H0oWr0U9UM"}
+    ]
+  },
+  "shots": [
+    {"index": 1, "name": "钩子·上车", "shotSize": "特写", "durationSeconds": 4, "start": 0, "end": 4,
+     "plotDescription": "深夜末班公交内部，林小满抱旧手机疲惫上车，坐到最后一排",
+     "characterState": "林小满：疲惫但警觉，拇指悬在录音键上停顿",
+     "dialogue": [{"speaker": "林小满", "text": "如果听到这段……我已经不在车上了", "tone": "气声压低，像留言又像自言自语", "display": "white"}],
+     "facialAction": "眼皮下压、舔唇、按下录音、手指微颤、嘴唇微张像压低声音说话",
+     "interaction": "司机从后视镜瞥她一眼（埋伏笔，不说话）",
+     "continuity": "旧手机在右手、奶白卫衣、背包左肩",
+     "emotion": "悬念", "lightingAndAtmosphere": "手机冷光打脸，周围纯黑",
+     "cameraMovement": "缓慢推近 / 微", "audioEffects": "投币声→电流嗡鸣→心跳",
+     "characters": ["char_narrator", "char_driver"], "sceneAssetIds": ["scene_bus"],
+     "libtvPrompt": "深夜末班公交内部{{Node i-Widivtn9Mm}}，25岁奶白卫衣女孩林小满{{Node i-eh4NSdMsTI}}抱旧手机疲惫上车，坐到最后一排，眼皮下压、舔唇、拇指悬在录音键上微颤，嘴唇微张像在压低声音说话，司机从后视镜瞥她一眼，镜头缓慢推近，悬疑压抑，漫画风"},
+
+    {"index": 2, "name": "承接·报数", "shotSize": "中景", "durationSeconds": 4, "start": 4, "end": 8,
+     "plotDescription": "驾驶位，司机缓缓抬头，后视镜映出林小满",
+     "characterState": "司机：空洞机械，笑意不达眼底；林小满：一僵、视线躲开",
+     "dialogue": [
+       {"speaker": "司机", "text": "上车的……报个数", "tone": "沙哑一字一顿、无起伏、句尾拖长", "display": "white"},
+       {"speaker": "林小满", "text": "……六", "tone": "气声、几乎听不见、带迟疑", "display": "white"}
+     ],
+     "facialAction": "司机单侧嘴角上扬、敲方向盘两下、嘴唇微动；林小满一僵、视线躲开",
+     "interaction": "双向：司机问→林小满僵、报数",
+     "continuity": "灰绿旧制服、后视镜角度不变",
+     "emotion": "承接", "lightingAndAtmosphere": "暖黄顶灯半灭，后视镜反光",
+     "cameraMovement": "后视镜特写→轻推", "audioEffects": "发动机低鸣+敲方向盘两下",
+     "characters": ["char_driver", "char_narrator"], "sceneAssetIds": ["scene_bus"],
+     "libtvPrompt": "深夜公交驾驶位{{Node i-4BYednLB0S}}，50岁灰制服司机缓缓抬头、单侧嘴角上扬、眼球不动、手指敲方向盘两下、嘴唇微动像一字一顿说话，后视镜映出林小满{{Node i-eh4NSdMsTI}}一僵、视线躲开，暖黄灯光明暗交错，悬疑，漫画风"},
+
+    {"index": 3, "name": "爆点·第7乘客", "shotSize": "近景", "durationSeconds": 5, "start": 8, "end": 13,
+     "plotDescription": "末排虚影浮现，湿透灰蓝旧裙，幽蓝冷光",
+     "characterState": "虚影：湿冷贴身；林小满：惊恐僵直",
+     "dialogue": [{"speaker": "虚影", "text": "你……看见我了", "tone": "贴耳气声、慢、尾音带一丝笑意", "display": "white"}],
+     "facialAction": "虚影指尖透明搭上靠背、身体前倾像贴耳说话；林小满瞳孔骤缩、呼吸停",
+     "interaction": "三角：虚影耳语→林小满僵直；司机后视镜眼神一变（他知情）",
+     "continuity": "灰蓝旧裙、第7排、幽蓝冷光与暖黄顶灯对撞",
+     "emotion": "爆点", "lightingAndAtmosphere": "冷蓝闪回+暖黄顶灯忽明忽灭",
+     "cameraMovement": "近景 / 轻微手持感（幅度低）", "audioEffects": "低频轰鸣→耳语→骤停留白",
+     "characters": ["char_ghost", "char_narrator", "char_driver"], "sceneAssetIds": ["scene_bus"],
+     "libtvPrompt": "深夜公交后座{{Node i-Widivtn9Mm}}，半透明虚影{{Node i-tr9wnwg4IK}}黑长发遮脸，指尖透明搭上靠背、身体微微前倾像贴耳说话，林小满{{Node i-eh4NSdMsTI}}瞳孔骤缩、呼吸停、死死盯住，幽蓝冷光与暖黄对撞，恐怖高潮，漫画风"},
+
+    {"index": 4, "name": "CTA·下车", "shotSize": "远景", "durationSeconds": 4.33, "start": 13, "end": 17.33,
+     "plotDescription": "林小满下车，车门缓缓合上，玻璃映出虚影",
+     "characterState": "林小满：劫后余生但不敢回头",
+     "dialogue": [
+       {"speaker": "林小满(录音)", "text": "别挂……它还在", "tone": "气声急促、尾音断", "display": "white"},
+       {"speaker": "林小满", "text": "下一班，你敢坐吗？", "tone": "轻但笃定，直视镜头", "display": "gold"}
+     ],
+     "facialAction": "林小满手攥紧手机、肩膀绷紧、回头一眼、嘴唇微动像在说话",
+     "interaction": "无声回应：玻璃倒影里虚影也在看她",
+     "continuity": "昏黄路灯、湿地面、车门合上、虚影在倒影中",
+     "emotion": "CTA", "lightingAndAtmosphere": "手机光聚焦+背景全黑，冷色调",
+     "cameraMovement": "拉远 / 中", "audioEffects": "车门气阀声→最后一声心跳→留白",
+     "characters": ["char_narrator", "char_ghost"], "sceneAssetIds": ["scene_door"],
+     "libtvPrompt": "深夜公交后门站台{{Node i-H0oWr0U9UM}}，昏黄路灯湿地面雾气，林小满{{Node i-eh4NSdMsTI}}手攥紧手机、肩膀绷紧、回头一眼、嘴唇微动像在说话，身后车门缓缓合上，玻璃倒影里映出虚影在看你，画面定格，悬念钩子，冷色调，漫画风"}
+  ]
+}
