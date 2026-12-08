@@ -10,3 +10,6 @@ Thumbs.db
 .workbuddy/**/.cache/
 *.log
 !assets/**/*.log
+
+# 生成的成片/素材（本地保留，不进仓库）
+output/
