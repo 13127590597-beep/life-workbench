@@ -2,10 +2,10 @@
 """把字幕 + BGM 烧进成片，输出可直接发布的成品。零 LibTV 算力。
 
 用法：
-  python scripts/burn_subs_bgm.py <input_video> <output_video> <bgm> [--font <fontfile>]
+  python scripts/burn_subs_bgm.py <input_video> <output_video> <bgm> [--subs <subs.json>] [--font <fontfile>] [--duration SEC]
 
 依赖：Pillow（字幕渲染）、ffmpeg（在 WinGet Links 或 PATH）。
-字幕时间轴写在本脚本 SUBS 常量，按 publish-pack.md 逐秒表。
+不传 --subs 时用脚本内 SUBS 常量；传 --subs 时读取 JSON（支持 speaker 说话人标签，格式见 subs-v2.json）。
 """
 import os
 import sys
@@ -36,22 +36,33 @@ SUBS = [
 
 COLORS = {
     "hook":   ((255, 214, 90), (0, 0, 0)),      # 金色字 + 黑描边
-    "normal": ((255, 255, 255), (0, 0, 0)),     # 白字 + 黑描边
-    "cta":    ((255, 224, 130), (0, 0, 0)),     # 暖金字 + 黑描边
+    "white":  ((255, 255, 255), (0, 0, 0)),     # 白字 + 黑描边（角色台词）
+    "normal": ((255, 255, 255), (0, 0, 0)),     # 兼容旧值
+    "gold":   ((255, 224, 130), (0, 0, 0)),     # 暖金字（CTA）
+    "cta":    ((255, 224, 130), (0, 0, 0)),     # 兼容旧值
 }
 
 
 def font_for(style, path):
-    size = {"hook": 92, "normal": 62, "cta": 58}[style]
+    size = {"hook": 92, "white": 62, "normal": 62, "gold": 58, "cta": 58}[style]
     return ImageFont.truetype(path, size)
 
 
-def render_png(text, style, font_path, out_path):
+def render_png(text, style, font_path, out_path, speaker=None):
     """渲染一条字幕为全透明 PNG（仅文字区域不透明），整帧尺寸 W×H。"""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     font = font_for(style, font_path)
     fill, stroke = COLORS[style]
+
+    # 说话人标签（小字，暖金）
+    if speaker:
+        sfont = ImageFont.truetype(font_path, 34)
+        stag = "【" + speaker + "】"
+        sx, sy = (W - draw.textlength(stag, font=sfont)) / 2, int(H * 0.72) - 175
+        for dx, dy in [(-3, 0), (3, 0), (0, -3), (0, 3)]:
+            draw.text((sx + dx, sy + dy), stag, font=sfont, fill=(0, 0, 0, 255))
+        draw.text((sx, sy), stag, font=sfont, fill=(255, 214, 90, 255))
 
     # 自动换行（按像素宽度）
     max_w = W - 80
@@ -100,16 +111,25 @@ def main():
     ap.add_argument("output")
     ap.add_argument("bgm")
     ap.add_argument("--font", default=r"C:/Windows/Fonts/simhei.ttf")
+    ap.add_argument("--subs", default=None, help="字幕 JSON（含 speaker/display/t0/t1/text）")
+    ap.add_argument("--duration", type=float, default=20.33)
     args = ap.parse_args()
 
     tmp = tempfile.mkdtemp(prefix="subs_")
     print("tmp:", tmp)
 
     # 1) 渲染所有字幕 PNG
+    import json
+    if args.subs:
+        with open(args.subs, encoding="utf-8") as fh:
+            data = json.load(fh)
+        subs = [(d["t0"], d["t1"], d["text"], d.get("display", "normal"), d.get("speaker")) for d in data["subs"]]
+    else:
+        subs = [(t0, t1, text, style, None) for (t0, t1, text, style) in SUBS]
     pngs = []
-    for idx, (t0, t1, text, style) in enumerate(SUBS):
+    for idx, (t0, t1, text, style, speaker) in enumerate(subs):
         p = os.path.join(tmp, f"sub_{idx:02d}.png")
-        render_png(text, style, args.font, p)
+        render_png(text, style, args.font, p, speaker)
         pngs.append((t0, t1, p))
 
     # 2) 构建 ffmpeg filter_complex：逐条 overlay，用 enable='between(t,t0,t1)' 控时
@@ -127,9 +147,10 @@ def main():
         nxt = f"s{i}"
         filt.append(f"[{cur}][{i}:v]overlay=0:0:enable='between(t,{t0},{t1})':format=auto[{nxt}]")
         cur = nxt
-    # 视频规整 + BGM 裁剪到 20.33s + 音量压低(-12dB) + 淡入淡出
+    # 视频规整 + BGM 裁剪 + 音量压低(-12dB) + 淡入淡出
+    fade_out_start = max(args.duration - 1.3, 0.1)
     filt.append(f"[{cur}]format=yuv420p,setsar=1[vout]")
-    filt.append(f"[{bgm_idx}:a]atrim=0:20.33,asetpts=PTS-STARTPTS,volume=0.25,afade=t=in:st=0:d=0.5,afade=t=out:st=19:d=1.3[aout]")
+    filt.append(f"[{bgm_idx}:a]atrim=0:{args.duration},asetpts=PTS-STARTPTS,volume=0.25,afade=t=in:st=0:d=0.5,afade=t=out:st={fade_out_start}:d=1.3[aout]")
     fc = ";".join(filt)
 
     cmd = [FFMPEG, "-y"] + inputs + [
