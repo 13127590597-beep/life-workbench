@@ -46,4 +46,7 @@
 - prompt 里只写"主持人={{Node x}}"没连边 → 引用无效。用 reference 参数建边。
 - 把视觉一致性交给校验器 → 它只查引用与参数。务必 `inspect_media` 看画面。
 - 单镜 >15s → 拆成多镜再拼接（编辑合成走 LibTV 时间线/`edit_video_selection`）。
-- 额度不足仍 run=true → 先 `doctor`，不足就停下告知，不要硬跑。
+- 额度不足仍 run=true → 先 `doctor`，不足就停下告知，不要硬跑；`insufficient_credits` 是 `retryable=false`，**禁止同 key 或新 key 重试**。
+- 生成被拒后重复 `create_node` → 节点名已存在/key 冲突。先 `read_node` 判断是否空壳（无 task、无图），是则 `update_node` 在已有节点上重触发 + 新 key，不要重建。
+- `startFrameNode` 与 `left` 同时传 → 互斥报错；`{{Node id}}` 引用需连边才解析。统一用 `left` 连边 + prompt 里 `{{Node id}}` 引用，不要混用 `startFrameNode`。
+- `mj-niji8` 的 `count` 只允许 4（MJ 每次固定出 4 张），传 1 会报 `params.count must be a positive integer allowed`；按 `get_model` 的 `inputContract` 取值，不要臆造。

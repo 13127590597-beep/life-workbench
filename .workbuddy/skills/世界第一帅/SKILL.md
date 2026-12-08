@@ -10,10 +10,11 @@ agent_created: true
 
 把一个"参考爆款"变成一条"可被 LibTV 一键生成成片"的原创短视频/AI 漫剧生产线。
 
-三阶段闭环：
+四阶段闭环：
 1. **拆解**：从链接/文案/画面里抽取可复用的"底层逻辑"（不是搬运内容）。
 2. **二创**：把逻辑套到用户定位，产出结构化方案、脚本分镜、AI 漫剧设定、LibTV 提示词。
 3. **生成**：把方案映射为 LibTV 真实 MCP 工具调用，出片。
+4. **复盘迭代**：成片交付后自动复盘，把有效经验与坑固化回 skill，让下一次更快更稳（见阶段 4）。
 
 ## 何时触发
 
@@ -61,6 +62,16 @@ agent_created: true
 - **硬约束**：模型 id/参数只能来自 `search_models`/`get_model` 的 `inputContract`，**禁止臆造**；单镜 1–15s；带 idempotencyKey 防重复扣费。
 - **衔接**：验收不过（角色漂移/服装不一致/节奏偏）→ 回阶段 2 调 prompt/参数，而非重抽卡。
 
+### 阶段 4 · 复盘迭代（输入：本次完整执行 → 输出：Obsidian 复盘笔记 + skill 更新 + 周检日志）
+- **触发**：每条完整视频交付后自动执行；用户说「复盘/记下这个坑/下次别这样」时随时补记。读 `references/retrospective-workflow.md`。
+- 四步法 K-D-F-L：**Keep 保留**（有效的做法）+ **Drop 剔除**（低效/错误做法）+ **Fix 修正**（每个问题的根因→规避规则→检查项三件套）+ **Land 落地**（写回 skill 哪个文件）。
+- 产物（三层缺一不可）：
+  1. **Obsidian 复盘笔记**：按 `assets/retrospective-note-template.md` 生成，写入 Obsidian 库 `05-Skills 技能/复盘迭代/YYYY-MM-DD-主题.md`，8 个字段齐全，带 YAML frontmatter 便于检索。
+  2. **skill 本体更新**：通用规则写回 `SKILL.md` 质量门或对应 `references/*.md`（一次性细节只留 Obsidian 笔记）。坑分级：P0 机制坑（失败/扣费/违规）必进质量门；P1 效率坑进 reference；P2 体验坑留笔记。
+  3. **周检日志**：摘要按格式追加到 `assets/weekly-optimization-log.md`，GitHub workflow 每周自动复检。
+- **衔接**：Fix 产出的检查项**必须并入下方「质量门」**，在下一次出片前强制执行——这是"同一个错误不犯第二次"的关键。
+- **Done 条件**：见 `references/retrospective-workflow.md` 第六节。
+
 ## 输出模板清单（assets/）
 
 - `deconstruction-report-template.md` — 8 维拆解 + 可复用/不可复用区
@@ -68,6 +79,7 @@ agent_created: true
 - `ai-manga-drama-setup-template.md` — 角色/场景/对白设定
 - `libtv-prompt-params.json` — 逐镜 prompt 与参数骨架（含模型占位、引用占位）
 - `weekly-optimization-log.md` — 周检优化记录（配合 GitHub workflow 持续迭代）
+- `retrospective-note-template.md` — 复盘笔记模板（8 字段 + YAML frontmatter，写入 Obsidian）
 
 ## 脚本（scripts/）
 
@@ -77,6 +89,7 @@ agent_created: true
 
 - `viral-deconstruction.md` — 8 维拆解框架、爆点机制库、节奏模型
 - `libtv-integration.md` — LibTV MCP 工具调用顺序、参数契约、常见坑
+- `retrospective-workflow.md` — 阶段 4 复盘迭代：四步法 K-D-F-L、三层落地、坑分级、防重复机制
 
 ## 质量门（每次出片前自检）
 
@@ -85,7 +98,11 @@ agent_created: true
 - [ ] 分镜时长 1–15s 且合计≈目标时长（阶段 2）
 - [ ] 每镜 LibTV prompt 含角色/场景引用占位（阶段 3 前）
 - [ ] 模型与参数来源已标注（阶段 3）
+- [ ] 已读 Obsidian 历史复盘笔记的「下次执行检查项」（阶段 1 前，防止重复犯错）
+- [ ] 成片交付后已执行阶段 4 复盘，坑已分级并写回（阶段 4）
 
-## 持续迭代（GitHub 周检）
+## 持续迭代（GitHub 周检 + Obsidian 复盘）
 
-`.github/workflows/skill-qa.yml` 每周对 SKILL.md + 模板 + 脚本做静态校验（结构、YAML、命名、尖括号），把结果追加到 `assets/weekly-optimization-log.md`。每次使用后发现新坑，按该 log 的格式追加一条"观察 + 改进项"，下周 workflow 自动复检。
+**两条腿走路**：
+1. **GitHub 周检（自动）**：`.github/workflows/skill-qa.yml` 每周对 SKILL.md + 模板 + 脚本做静态校验（结构、YAML、命名、尖括号），把结果追加到 `assets/weekly-optimization-log.md`。每次使用后发现新坑，按该 log 的格式追加一条"观察 + 改进项"，下周 workflow 自动复检。
+2. **Obsidian 复盘（每条视频）**：每完成一条完整视频，按阶段 4 生成结构化复盘笔记，存入 Obsidian 库 `05-Skills 技能/复盘迭代/`，并把通用规则固化回本 skill。下次开工前先扫历史检查项，实现"发现→记录→固化→自动复检→防重犯"的完整闭环。

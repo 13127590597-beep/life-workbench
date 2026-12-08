@@ -29,3 +29,13 @@
 ## AUTO-VALIDATION 2026-12-08T16:26:23Z
 - static: success
 - run: workflow=skill-qa @ refs/heads/main commit=6077c20e88c8869c412ef85a9a5cd1796c9ed9fa
+
+## 2026-12-09  首条端到端复盘（末班公交·林小满）
+- 观察：首条完整视频走完四阶段，产出 20.3s 成片；同时暴露 8 个坑（2 个 P0、6 个 P1）+ 6 条有效经验。已生成 Obsidian 复盘笔记 `D:/ObsidianVault/05-Skills 技能/复盘迭代/2026-12-09-末班公交林小满.md`。
+- 根因：P0 是「生成前没查额度/参数契约」的机制问题；P1 是工具互斥、失败节点重复建、环境限制、PAT 权限等操作细节未前置。
+- 改进项：
+  - `SKILL.md` 新增**阶段 4 复盘迭代**（K-D-F-L 四步法），质量门加「读历史复盘检查项」「出片后复盘」两条。
+  - 新建 `references/retrospective-workflow.md`（复盘方法论）+ `assets/retrospective-note-template.md`（8 字段笔记模板，带 YAML frontmatter）。
+  - `references/libtv-integration.md` 常见坑追加：空壳节点复用 `update_node`、`startFrameNode` 与 `left` 互斥、`mj-niji8` count 只能 4、`insufficient_credits` 禁止重试。
+  - GitHub 操作坑：fine-grained PAT 需同时勾 Contents + Workflows 双读写，否则 `.github/workflows/*` git/API 均 403；手动 dispatch 需 Actions 权限（定时触发用内置 token 不受影响）。
+- 状态：done（已固化，Obsidian 笔记 + skill 本体 + 周检日志三处落地）
