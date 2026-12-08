@@ -1,0 +1,13 @@
+{
+  "version": "v2-character-dialogue",
+  "note": "对白字幕：角色台词带说话人标签，冲突台词替代叙述台词，单句≤15字。display: hook/white/gold 控制颜色。",
+  "subs": [
+    {"t0": 0.0, "t1": 1.0, "text": "末班车 · 规则怪谈", "display": "hook"},
+    {"t0": 1.2, "t1": 4.0, "text": "如果听到这段……我已经不在车上了", "display": "white", "speaker": "林小满"},
+    {"t0": 4.3, "t1": 6.3, "text": "上车的……报个数", "display": "white", "speaker": "司机"},
+    {"t0": 6.4, "t1": 8.0, "text": "……六", "display": "white", "speaker": "林小满"},
+    {"t0": 8.3, "t1": 11.5, "text": "你……看见我了", "display": "white", "speaker": "虚影"},
+    {"t0": 13.2, "t1": 15.5, "text": "别挂……它还在", "display": "white", "speaker": "林小满"},
+    {"t0": 15.6, "t1": 20.33, "text": "下一班，你敢坐吗？", "display": "gold", "speaker": "林小满"}
+  ]
+}
