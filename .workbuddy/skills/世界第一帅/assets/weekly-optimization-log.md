@@ -39,3 +39,7 @@
   - `references/libtv-integration.md` 常见坑追加：空壳节点复用 `update_node`、`startFrameNode` 与 `left` 互斥、`mj-niji8` count 只能 4、`insufficient_credits` 禁止重试。
   - GitHub 操作坑：fine-grained PAT 需同时勾 Contents + Workflows 双读写，否则 `.github/workflows/*` git/API 均 403；手动 dispatch 需 Actions 权限（定时触发用内置 token 不受影响）。
 - 状态：done（已固化，Obsidian 笔记 + skill 本体 + 周检日志三处落地）
+
+## AUTO-VALIDATION 2026-12-13T02:45:04Z
+- static: success
+- run: workflow=skill-qa @ refs/heads/main commit=e100d0c495507ee94566ff8626e6bac6afca9196
